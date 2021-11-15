@@ -57,6 +57,7 @@ query = QueryBuilder.where(
 ```
 
 This would only filter the cost value if the argument is passed into `build`.
+```python
 query = QueryBuilder.where(
      cost__gte=lambda **kwargs: kwargs.get('cost'),
      ignore_no_args_eval=True
