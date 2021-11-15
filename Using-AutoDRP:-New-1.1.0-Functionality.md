@@ -36,13 +36,35 @@ query = QueryBuilder.where(
 `QueryBuilder` method arguments take keyword arguments. The value for these keyword arguments can be a function which itself takes keyword arguments.
 ```python
 query = QueryBuilder.where(
-     cost__gte=lambda **kwargs: kwargs.get('cost, 0')
+     cost__gte=lambda **kwargs: kwargs.get('cost', 0)
 ).or_where(
      cost=None
 ).build(cost=10)
 ```
 
 The `build` method takes keyword arguments, which are passed along to any functions used. Now, we can use the same `QueryBuilder` and simply change the value of the cost passed in.
+
+#### Ignoring arguments if null
+What if the dynamic argument returns none and we want to ignore that part of the query? Each method for constructing the query takes argument `ignore_no_args_eval`, and passing it in as a keyword argument with the value of true will mean that part of the query will be ignored if it evaluates to null.
+
+In this example, it would build to filtering where cost is greater than null or where cost is null (an invalid query).
+```python
+query = QueryBuilder.where(
+     cost__gte=lambda **kwargs: kwargs.get('cost')
+).or_where(
+     cost=None
+).build()
+```
+
+This would only filter the cost value if the argument is passed into `build`.
+query = QueryBuilder.where(
+     cost__gte=lambda **kwargs: kwargs.get('cost'),
+     ignore_no_args_eval=True
+).or_where(
+     cost=None
+).build()
+```
+This would query to see where cost is null only.
 
 #### More about `build`
 The `build` method is lazily evaluated and will only be evaluated when `build` or `filter_against` are called. Cacheable arguments will automatically be cached when possible.
@@ -84,7 +106,7 @@ second_q = query.build(ignore_cache=True)
 print(first_q == second_q)
 ```
 
-#### Building a query
+#### Building a query (all chaining object methods)
 `QueryBuilder` has a few methods to chain together a query.
 ```python
 query = QueryBuilder.where(
