@@ -149,7 +149,7 @@ DRY_OJECT_PERMISSIONS = {
 
 It functions as a filter when used as an object permission check.
 
-### The `filter_against` method
+#### The `filter_against` method
 It is essentially a short-cut method for filtering a queryset. It takes a queryset argument followed by keyword arguments.
 ```python
 query = QueryBuilder.where(
